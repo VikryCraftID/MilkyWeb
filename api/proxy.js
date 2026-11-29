@@ -1,6 +1,6 @@
 export default async function handler(req, res) {
   // Langsung teruskan URL beserta /api/...
-  const backendUrl = 'http://203.175.125.151:2124' + req.url;
+  const backendUrl = (process.env.BACKEND_URL || 'http://163.52.135.155:2124') + req.url;
 
   try {
     const fetchOptions = {
