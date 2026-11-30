@@ -261,10 +261,17 @@ html.js [data-reveal].in{opacity:1;transform:none}
 .orbit-ring.r1{width:112%;aspect-ratio:1;max-width:560px}
 .orbit-ring.r2{width:88%;aspect-ratio:1;max-width:440px;animation-duration:28s;animation-direction:reverse;border-color:rgba(240,171,252,.18)}
 @keyframes orbitSpin{to{transform:rotate(360deg)}}
-.mascot-wrap{position:relative;z-index:2;transition:transform .35s var(--ease);will-change:transform}
+.mascot-wrap{position:relative;z-index:2;isolation:isolate;transition:transform .35s var(--ease);will-change:transform}
+.mascot-wrap::before{
+  content:'';position:absolute;z-index:-1;pointer-events:none;
+  inset:12% 7%;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(255,255,255,.30) 0%,rgba(255,255,255,.17) 32%,rgba(255,255,255,.07) 52%,transparent 74%);
+  filter:blur(30px);transform:scale(1.08);
+}
 .mascot{
+  position:relative;z-index:1;
   width:100%;max-width:470px;height:auto;display:block;
-  filter:drop-shadow(0 28px 54px rgba(0,0,0,.65)) drop-shadow(0 0 44px rgba(167,139,250,.30));
+  filter:drop-shadow(0 26px 50px rgba(0,0,0,.55)) drop-shadow(0 0 7px rgba(255,255,255,.72)) drop-shadow(0 0 19px rgba(255,255,255,.30));
   animation:float 7s ease-in-out infinite;
 }
 @keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1deg)}}
@@ -541,7 +548,7 @@ html.js .bubble.pre.in{opacity:1;transform:none}
 }
 .cta-mascot{
   width:170px;height:auto;flex-shrink:0;position:relative;
-  filter:drop-shadow(0 16px 32px rgba(0,0,0,.55)) drop-shadow(0 0 26px rgba(167,139,250,.35));
+  filter:drop-shadow(0 16px 32px rgba(0,0,0,.55)) drop-shadow(0 0 5px rgba(255,255,255,.55)) drop-shadow(0 0 14px rgba(255,255,255,.22));
   animation:float 6s ease-in-out infinite;
 }
 .cta-copy{position:relative;flex:1;min-width:240px}

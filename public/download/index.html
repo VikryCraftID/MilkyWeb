@@ -3,51 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#06000e">
+    <meta name="theme-color" content="#05010d">
+    <meta name="description" content="Unduh video dan audio dari 17 platform dengan Milky Downloader. Paste link, pilih MP4 atau MP3, lalu download.">
     <title>Milky Interactive · Downloader</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2306000e'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%23c084fc' font-family='sans-serif' font-weight='700'%3EM%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2305010d'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%23c4b5fd' font-family='sans-serif' font-weight='700'%3EM%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/galaxy-pages.css">
     <link rel="stylesheet" href="/download/style.css">
 </head>
 <body>
     <div class="bg-aurora" aria-hidden="true"></div>
     <div class="bg-grain" aria-hidden="true"></div>
 
-    <nav class="topbar">
-        <a class="navlogo" href="/">Milky</a>
+    <nav class="topbar" aria-label="Navigasi utama">
+        <a class="navlogo" href="/" aria-label="Milky Interactive — beranda">
+            <span class="logo-star" aria-hidden="true"><svg class="vector-icon" viewBox="0 0 24 24"><use href="/assets/landing-icons.svg#star"/></svg></span>
+            <span class="logo-word">Milky<em>Interactive</em></span>
+        </a>
         <div class="navlinks">
-            <a href="/download">Downloader</a>
+            <a href="/download" aria-current="page">Downloader</a>
             <a href="/wordle">Wordle</a>
             <a href="/donate">Donate</a>
         </div>
     </nav>
 
-    <main class="container">
+    <main class="page-shell downloader-shell">
         <header class="page-head">
-            <div class="hero-badge"><i></i>DOWNLOADER</div>
-            <h1>Milky <span>Downloader</span></h1>
-            <p>Paste link YouTube, TikTok, Instagram, Facebook, X, Spotify, atau platform lain. Pilih format, langsung dapat file-nya.</p>
+            <div class="hero-badge"><i aria-hidden="true"></i>DOWNLOADER</div>
+            <h1 class="page-title">Ambil media<br><span class="grad-text">dengan mudah.</span></h1>
+            <p class="page-intro">Paste link dari YouTube, TikTok, Instagram, Facebook, X, Spotify, atau platform lain. Pilih format, lalu simpan file-nya.</p>
         </header>
 
-        <div class="card">
+        <section class="glass-card download-panel" aria-labelledby="download-title">
+            <div class="panel-heading">
+                <h2 id="download-title">Tempel tautan untuk memulai</h2>
+                <p>Link publik dari platform yang didukung bisa langsung diproses.</p>
+            </div>
             <div class="input-group">
-                <input id="url" type="url" placeholder="Paste link di sini..." autocomplete="off" spellcheck="false">
-                <select id="type" aria-label="Format">
+                <input id="url" type="url" placeholder="Paste link di sini..." autocomplete="off" spellcheck="false" aria-label="URL media">
+                <select id="type" aria-label="Pilih format file">
                     <option value="mp4">Video · MP4</option>
                     <option value="mp3">Audio · MP3</option>
                 </select>
-                <button id="btn">Download</button>
+                <button id="btn" type="button"><svg class="vector-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/landing-icons.svg#download"/></svg>Download</button>
             </div>
-            <div id="status" class="status">Siap menerima link.</div>
+            <div id="status" class="status" role="status" aria-live="polite">Siap menerima link.</div>
             <div id="result" class="result hidden">
                 <div class="result-card">
-                    <a id="dl" class="dl-btn" href="#" target="_blank" download>⬇ Download File</a>
+                    <a id="dl" class="dl-btn" href="#" target="_blank" rel="noopener" download><svg class="vector-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/landing-icons.svg#download"/></svg>Download file</a>
                     <p id="info"></p>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <section class="platforms">
-            <span class="plat-label">17 Platform Didukung</span>
+        <section class="platforms" aria-label="Platform yang didukung">
+            <span class="plat-label">17 platform didukung</span>
             <div class="plat-chips">
                 <span>YouTube</span><span>TikTok</span><span>Instagram</span>
                 <span>Facebook</span><span>X / Twitter</span><span>Spotify</span>
@@ -58,9 +70,9 @@
             </div>
         </section>
 
-        <footer>
-            <span class="foot-logo">Milky Interactive</span>
-            <span class="foot-sep">·</span>
+        <footer class="page-footer downloader-footer">
+            <a class="foot-logo" href="/">Milky Interactive</a>
+            <span class="foot-sep" aria-hidden="true">·</span>
             <span>Powered by yt-dlp</span>
         </footer>
     </main>
