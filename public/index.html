@@ -78,7 +78,7 @@
                 <div class="orbit-ring r2"></div>
                 <div class="stage-glow"></div>
                 <div class="mascot-wrap" id="mascotWrap">
-                    <img class="mascot" src="/assets/milky-illust.webp" alt="" width="540" height="374" fetchpriority="high">
+                    <img class="mascot" src="/assets/milky-illust.webp" data-gif="/assets/milky-anim.gif" alt="" width="540" height="374" fetchpriority="high">
                 </div>
                 <span class="chip c1" data-depth="14">⬇ Downloader</span>
                 <span class="chip c2" data-depth="22">🔤 Wordle</span>
@@ -286,7 +286,7 @@
         <!-- ============ CTA ============ -->
         <section class="cta" data-reveal>
             <div class="cta-glow" aria-hidden="true"></div>
-            <img class="cta-mascot" src="/assets/milky-illust.webp" alt="" width="220" height="152" loading="lazy" aria-hidden="true">
+            <img class="cta-mascot" src="/assets/milky-illust.webp" data-gif="/assets/milky-anim.gif" alt="" width="220" height="152" loading="lazy" aria-hidden="true">
             <div class="cta-copy">
                 <h2>Siap mulai petualangan?</h2>
                 <p>Chat <b>Hai</b> ke nomor Milky, daftarkan grupnya, dan ketik <b>.help</b> buat lihat semua perintah.</p>
@@ -531,6 +531,20 @@
           });
         }, { threshold: 0.35 });
         bio.observe(chatBody);
+      }
+
+      /* ---------- Animated mascot (progressive swap) ----------
+         WebP tampil instan; GIF animasi dimuat di background lalu
+         ditukar otomatis saat siap. Dilewati untuk reduced-motion. */
+      if (!reduced){
+        var animatedMascots = Array.prototype.slice.call(document.querySelectorAll('img[data-gif]'));
+        if (animatedMascots.length){
+          var gif = new Image();
+          gif.onload = function(){
+            animatedMascots.forEach(function(img){ img.src = img.getAttribute('data-gif'); });
+          };
+          gif.src = animatedMascots[0].getAttribute('data-gif');
+        }
       }
 
       /* ---------- Footer year ---------- */
