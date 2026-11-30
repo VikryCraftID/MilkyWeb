@@ -3,130 +3,539 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#06000e">
-    <meta name="description" content="Milky Interactive — Bot WhatsApp: downloader 17 platform, RPG & gacha, AI image tools, stiker & meme, group guard.">
-    <title>Milky Interactive</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2306000e'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%23c084fc' font-family='sans-serif' font-weight='700'%3EM%3C/text%3E%3C/svg%3E">
+    <meta name="theme-color" content="#05010d">
+    <meta name="description" content="Milky Interactive — Bot WhatsApp: downloader 17 platform, RPG & gacha, AI image tools, stiker & meme, musik, hingga group guard. Semua dari chat WhatsApp kamu.">
+    <title>Milky Interactive — Bot WhatsApp Serba Bisa</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2305010d'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%23c4b5fd' font-family='sans-serif' font-weight='700'%3EM%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/landing.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-    <div class="bg-aurora" aria-hidden="true"></div>
-    <div class="bg-grain" aria-hidden="true"></div>
+    <a class="skip" href="#fitur">Lewati ke fitur</a>
 
-    <nav class="topbar">
-        <a class="navlogo" href="/">Milky</a>
+    <!-- Ambient: starfield canvas + nebula -->
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="nebula" aria-hidden="true">
+        <i class="neb n1"></i><i class="neb n2"></i><i class="neb n3"></i><i class="neb n4"></i>
+    </div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- ============ TOPBAR ============ -->
+    <nav class="topbar" id="topbar">
+        <a class="navlogo" href="/" aria-label="Milky Interactive — beranda">
+            <span class="logo-star" aria-hidden="true">✦</span>
+            <span class="logo-word">Milky<em>Interactive</em></span>
+        </a>
         <div class="navlinks">
+            <a href="#fitur">Fitur</a>
+            <a href="#demo">Demo Chat</a>
+            <a href="#cara">Cara Pakai</a>
             <a href="/download">Downloader</a>
             <a href="/wordle">Wordle</a>
             <a href="/donate">Donate</a>
         </div>
+        <a class="btn whatsapp nav-cta" href="https://wa.me/6282248368488" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+            <span>Chat Milky</span>
+        </a>
     </nav>
 
-    <main class="container">
-        <header class="hero">
+    <main>
+        <!-- ============ HERO ============ -->
+        <header class="hero" id="hero">
             <div class="hero-copy">
-                <div class="hero-badge"><i></i>BOT WHATSAPP</div>
-                <h1>Milky<br><span>Interactive</span></h1>
-                <p class="tagline">Downloader 17 platform, RPG &amp; gacha, AI image tools, stiker &amp; meme, hingga group guard — semua dari chat WhatsApp kamu.</p>
-                <div class="hero-actions">
-                    <a class="btn primary" href="/download">Buka Downloader</a>
-                    <a class="btn" href="/wordle">Main Wordle</a>
+                <div class="hero-badge" data-reveal><i aria-hidden="true"></i>BOT WHATSAPP · ONLINE 24/7</div>
+                <h1 data-reveal>
+                    Milky<br>
+                    <span class="grad-text">Interactive</span><span class="star-dot" aria-hidden="true">✦</span>
+                </h1>
+                <p class="tagline" data-reveal>
+                    Satu bot buat semua: <b>downloader 17 platform</b>, <b>RPG &amp; gacha</b>,
+                    <b>AI image tools</b>, stiker &amp; meme, musik, sampai <b>group guard</b> —
+                    semua cukup dari chat WhatsApp kamu.
+                </p>
+                <div class="hero-actions" data-reveal>
+                    <a class="btn primary" href="/download">Buka Downloader <span aria-hidden="true">→</span></a>
+                    <a class="btn ghost" href="/wordle">Main Wordle</a>
                     <a class="btn whatsapp" href="https://wa.me/6282248368488" target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
                         <span>Chat Milky</span>
                     </a>
                 </div>
+                <dl class="hero-stats" data-reveal>
+                    <div><dt><span data-count="17">0</span></dt><dd>Platform<br>Downloader</dd></div>
+                    <div><dt><span data-count="40">0</span>+</dt><dd>Perintah<br>Siap Pakai</dd></div>
+                    <div><dt>24/7</dt><dd>Selalu<br>Online</dd></div>
+                    <div><dt><span data-count="9">0</span></dt><dd>Efek Audio<br>Musik</dd></div>
+                </dl>
             </div>
-            <div class="hero-art" aria-hidden="true">
-                <div class="art-glow"></div>
-                <img src="/assets/milky-illust.webp" alt="" width="540" height="374" fetchpriority="high">
+
+            <div class="hero-stage" data-reveal aria-hidden="true">
+                <div class="orbit-ring r1"></div>
+                <div class="orbit-ring r2"></div>
+                <div class="stage-glow"></div>
+                <div class="mascot-wrap" id="mascotWrap">
+                    <img class="mascot" src="/assets/milky-illust.webp" alt="" width="540" height="374" fetchpriority="high">
+                </div>
+                <span class="chip c1" data-depth="14">⬇ Downloader</span>
+                <span class="chip c2" data-depth="22">🔤 Wordle</span>
+                <span class="chip c3" data-depth="18">🎮 RPG &amp; Gacha</span>
+                <span class="chip c4" data-depth="26">✨ AI Tools</span>
+                <span class="chip c5" data-depth="16">🛡️ Group Guard</span>
+                <span class="chip c6" data-depth="24">🎵 Musik</span>
             </div>
         </header>
 
-        <section class="features">
-            <a class="frow hero-row" href="/download">
-                <div class="frow-icon lg">⬇</div>
-                <div class="frow-body">
-                    <h2>Downloader</h2>
-                    <p>17 platform: YouTube, TikTok, Instagram, Facebook, X, Spotify, dan lainnya. MP3 atau MP4, tinggal paste link.</p>
-                </div>
-                <span class="frow-go">Buka <i>→</i></span>
-            </a>
+        <!-- ============ MARQUEE ============ -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <span>Downloader</span><i>✦</i><span>Wordle</span><i>✦</i><span>RPG &amp; Gacha</span><i>✦</i><span>AI Image Tools</span><i>✦</i><span>Stiker &amp; Meme</span><i>✦</i><span>Musik &amp; Audio</span><i>✦</i><span>Group Guard</span><i>✦</i><span>Donate</span><i>✦</i>
+                <span>Downloader</span><i>✦</i><span>Wordle</span><i>✦</i><span>RPG &amp; Gacha</span><i>✦</i><span>AI Image Tools</span><i>✦</i><span>Stiker &amp; Meme</span><i>✦</i><span>Musik &amp; Audio</span><i>✦</i><span>Group Guard</span><i>✦</i><span>Donate</span><i>✦</i>
+            </div>
+        </div>
 
-            <div class="frow-split">
-                <a class="frow" href="/wordle">
-                    <div class="frow-icon">🔤</div>
-                    <div class="frow-body">
-                        <h2>Wordle</h2>
-                        <p>Tebak kata 5 huruf, main di web. Hadiah Yen &amp; Exp masuk RPG.</p>
+        <!-- ============ FEATURES / BENTO ============ -->
+        <section class="features" id="fitur">
+            <div class="sec-head" data-reveal>
+                <span class="sec-eyebrow">✦ FITUR UNGGULAN</span>
+                <h2>Semua dalam <span class="grad-text">satu bot</span></h2>
+                <p>Dari download video sampai jaga grup — Milky yang urus. Klik kartunya buat langsung nyoba yang bisa dibuka di web.</p>
+            </div>
+
+            <div class="bento">
+                <!-- Downloader (besar) -->
+                <a class="card card-dl" href="/download" data-reveal data-tilt>
+                    <div class="card-top">
+                        <span class="card-icon">⬇</span>
+                        <span class="card-go">Buka <i>→</i></span>
                     </div>
-                    <span class="frow-go">Main <i>→</i></span>
+                    <h3>Downloader</h3>
+                    <p>17 platform: YouTube, TikTok, Instagram, Facebook, X, Spotify, dan lainnya. MP3 atau MP4 — tinggal paste link, langsung dapat file-nya.</p>
+                    <div class="dl-mock" aria-hidden="true">
+                        <span class="dl-url">https://youtu.be/milky…</span>
+                        <span class="dl-fmt"><b>MP4</b><b>MP3</b></span>
+                        <span class="dl-btn">Download</span>
+                    </div>
+                    <div class="chip-row" aria-hidden="true">
+                        <span>YouTube</span><span>TikTok</span><span>Instagram</span><span>Facebook</span><span>X</span><span>Spotify</span><span>+11</span>
+                    </div>
                 </a>
-                <div class="frow">
-                    <div class="frow-icon">🎮</div>
-                    <div class="frow-body">
-                        <h2>RPG &amp; Gacha</h2>
-                        <p>Gacha Guardian Tales, evolusi role, daily streak, leaderboard.</p>
+
+                <!-- Wordle -->
+                <a class="card card-wordle" href="/wordle" data-reveal data-tilt>
+                    <div class="card-top">
+                        <span class="card-icon">🔤</span>
+                        <span class="card-go">Main <i>→</i></span>
                     </div>
-                    <span class="frow-go muted">Via WhatsApp</span>
-                </div>
-            </div>
+                    <h3>Wordle</h3>
+                    <p>Tebak kata 5 huruf langsung di web. Hadiah Yen &amp; Exp masuk ke RPG kamu.</p>
+                    <div class="wordle-mock" aria-hidden="true">
+                        <span class="w g">M</span><span class="w g">I</span><span class="w y">L</span><span class="w">K</span><span class="w">Y</span>
+                        <span class="w">S</span><span class="w y">U</span><span class="w g">S</span><span class="w">U</span><span class="w">•</span>
+                    </div>
+                </a>
 
-            <div class="frow-list">
-                <div class="frow compact">
-                    <div class="frow-icon sm">🎨</div>
-                    <div class="frow-body"><h3>Stiker &amp; Meme</h3><p>Stiker dari gambar/video, meme teks atas-bawah, brat, konversi media.</p></div>
+                <!-- RPG -->
+                <div class="card card-rpg" data-reveal data-tilt>
+                    <div class="card-top">
+                        <span class="card-icon">🎮</span>
+                        <span class="card-tag">Via WhatsApp</span>
+                    </div>
+                    <h3>RPG &amp; Gacha</h3>
+                    <p>Gacha Guardian Tales, evolusi role, daily streak, dan leaderboard grup.</p>
+                    <div class="rpg-mock" aria-hidden="true">
+                        <div class="rpg-row"><span>⭐ Lv. 12 · Guardian</span><span>🔥 Streak 7 hari</span></div>
+                        <div class="xp-bar"><i style="--fill:72%"></i></div>
+                        <div class="rpg-row dim"><span>EXP 7.240 / 10.000</span><span>🪙 1.250 Yen</span></div>
+                    </div>
                 </div>
-                <div class="frow compact">
-                    <div class="frow-icon sm">🪄</div>
-                    <div class="frow-body"><h3>AI Image Tools</h3><p>Upscale 2× dual-engine, hapus background, edit gambar dari teks.</p></div>
-                </div>
-                <div class="frow compact">
-                    <div class="frow-icon sm">🎵</div>
-                    <div class="frow-body"><h3>Musik &amp; Audio</h3><p>Putar YT/Spotify, autoplay AI + sleep timer, 9 efek audio, lirik.</p></div>
-                </div>
-                <div class="frow compact">
-                    <div class="frow-icon sm">🛡</div>
-                    <div class="frow-body"><h3>Group Guard</h3><p>Anti-link, anti-virtex, anti-toxic, anti-kudeta + admin tools.</p></div>
-                </div>
-            </div>
 
-            <a class="frow donate-row" href="/donate">
-                <div class="frow-icon lg">💜</div>
-                <div class="frow-body">
-                    <h2>Donate</h2>
-                    <p>Dukung Milky tetap online lewat QRIS. Setiap donasi sangat berarti.</p>
+                <!-- AI -->
+                <div class="card" data-reveal data-tilt>
+                    <div class="card-top"><span class="card-icon">🪄</span><span class="card-tag">Via WhatsApp</span></div>
+                    <h3>AI Image Tools</h3>
+                    <p>Upscale 2× dual-engine, hapus background, edit gambar dari teks.</p>
+                    <div class="chip-row" aria-hidden="true"><span>Upscale 2×</span><span>Remove BG</span><span>Edit AI</span></div>
                 </div>
-                <span class="frow-go">Donasi <i>→</i></span>
-            </a>
+
+                <!-- Stiker -->
+                <div class="card" data-reveal data-tilt>
+                    <div class="card-top"><span class="card-icon">🎨</span><span class="card-tag">Via WhatsApp</span></div>
+                    <h3>Stiker &amp; Meme</h3>
+                    <p>Stiker dari gambar/video, meme teks atas-bawah, brat, konversi media.</p>
+                    <div class="chip-row" aria-hidden="true"><span>Stiker</span><span>Meme</span><span>Brat</span><span>Konversi</span></div>
+                </div>
+
+                <!-- Musik -->
+                <div class="card" data-reveal data-tilt>
+                    <div class="card-top"><span class="card-icon">🎵</span><span class="card-tag">Via WhatsApp</span></div>
+                    <h3>Musik &amp; Audio</h3>
+                    <p>Putar YT/Spotify, autoplay AI + sleep timer, 9 efek audio, lirik.</p>
+                    <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+
+                <!-- Guard -->
+                <div class="card" data-reveal data-tilt>
+                    <div class="card-top"><span class="card-icon">🛡️</span><span class="card-tag">Via WhatsApp</span></div>
+                    <h3>Group Guard</h3>
+                    <p>Anti-link, anti-virtex, anti-toxic, anti-kudeta + admin tools lengkap.</p>
+                    <div class="chip-row" aria-hidden="true"><span>Anti-link</span><span>Anti-virtex</span><span>Anti-toxic</span><span>Anti-kudeta</span></div>
+                </div>
+
+                <!-- Donate -->
+                <a class="card card-donate" href="/donate" data-reveal data-tilt>
+                    <div class="card-top">
+                        <span class="card-icon">💜</span>
+                        <span class="card-go">Donasi <i>→</i></span>
+                    </div>
+                    <h3>Donate</h3>
+                    <p>Dukung Milky tetap online lewat QRIS. Setiap donasi sangat berarti — terima kasih! 💜</p>
+                </a>
+            </div>
         </section>
 
-        <section class="how">
-            <h2>Cara pakai botnya</h2>
-            <ol>
-                <li><b>Chat <i>Hai</i></b> sekali ke nomor Milky di private chat.</li>
-                <li>Minta owner grup untuk <b>register + setup</b> grup kamu.</li>
-                <li>Ketik <b>.help</b> buat lihat semua perintah.</li>
+        <!-- ============ DEMO CHAT ============ -->
+        <section class="demo" id="demo">
+            <div class="demo-copy" data-reveal>
+                <span class="sec-eyebrow">✦ DEMO CHAT</span>
+                <h2>Ngobrol langsung<br>di <span class="grad-text">WhatsApp</span></h2>
+                <p>Tanpa install apa-apa. Chat nomor Milky, ketik perintah, beres. Ini contoh percakapan aslinya:</p>
+                <ul class="demo-points">
+                    <li><b>.dl</b> — download video/musik dari link apa pun</li>
+                    <li><b>.gacha</b> — tarik Guardian, kumpulin koleksi RPG</li>
+                    <li><b>.sticker</b> — ubah gambar/video jadi stiker</li>
+                    <li><b>.help</b> — lihat semua 40+ perintah</li>
+                </ul>
+                <a class="btn whatsapp" href="https://wa.me/6282248368488" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+                    <span>Coba Chat Sekarang</span>
+                </a>
+            </div>
+
+            <div class="phone" data-reveal aria-label="Contoh percakapan dengan bot Milky di WhatsApp">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-head">
+                    <span class="phone-ava" aria-hidden="true">✦</span>
+                    <div>
+                        <b>Milky Interactive</b>
+                        <small><i class="online-dot" aria-hidden="true"></i> online</small>
+                    </div>
+                    <span class="phone-ico" aria-hidden="true">📞</span>
+                </div>
+                <div class="chat-body" id="chatBody">
+                    <div class="bubble me"><span>Hai Milky! ✨</span><small>10.01</small></div>
+                    <div class="bubble bot"><span>Hai! Aku Milky. Ketik <b>.help</b> buat lihat semua perintah ya~</span><small>10.01 ✓✓</small></div>
+                    <div class="bubble me"><span>.dl https://youtu.be/milky</span><small>10.02</small></div>
+                    <div class="bubble bot"><span>Siap! Lagi aku ambilkan videonya… 🎬</span><small>10.02 ✓✓</small></div>
+                    <div class="bubble bot file"><span class="file-ico" aria-hidden="true">🎬</span><span class="file-meta"><b>video.mp4</b><small>12,4 MB · siap diunduh ⬇</small></span><small>10.02 ✓✓</small></div>
+                    <div class="bubble me"><span>.gacha</span><small>10.03</small></div>
+                    <div class="bubble bot"><span>✨ Gacha berhasil! Cek koleksimu di <b>.inventory</b></span><small>10.03 ✓✓</small></div>
+                    <div class="bubble bot typing" aria-hidden="true"><i></i><i></i><i></i></div>
+                </div>
+                <div class="phone-input" aria-hidden="true">
+                    <span>Pesan…</span><span class="send">➤</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ TERMINAL ============ -->
+        <section class="terminal-sec" data-reveal>
+            <div class="terminal" aria-label="Contoh perintah bot Milky">
+                <div class="term-bar" aria-hidden="true">
+                    <i class="dot r"></i><i class="dot y"></i><i class="dot g"></i>
+                    <span class="term-title">milky@whatsapp — .help</span>
+                </div>
+                <div class="term-body" id="termBody">
+                    <div class="term-line dim">$ Milky Interactive siap. Ketik perintah:</div>
+                    <div class="term-line"><span class="prompt">$</span> <span id="termTyped"></span><span class="caret" aria-hidden="true"></span></div>
+                    <div class="term-line out" id="termOut"></div>
+                </div>
+            </div>
+            <p class="term-hint">↑ Contoh perintah yang bisa kamu ketik ke Milky. <a href="https://wa.me/6282248368488" target="_blank" rel="noopener">Coba langsung →</a></p>
+        </section>
+
+        <!-- ============ CARA PAKAI ============ -->
+        <section class="how" id="cara">
+            <div class="sec-head" data-reveal>
+                <span class="sec-eyebrow">✦ CARA PAKAI</span>
+                <h2>Mulai dalam <span class="grad-text">3 langkah</span></h2>
+            </div>
+            <ol class="steps">
+                <li data-reveal>
+                    <span class="step-num" aria-hidden="true">01</span>
+                    <h3>Chat <em>“Hai”</em></h3>
+                    <p>Kirim pesan <b>Hai</b> sekali ke nomor Milky di private chat WhatsApp.</p>
+                </li>
+                <li data-reveal>
+                    <span class="step-num" aria-hidden="true">02</span>
+                    <h3>Register grup</h3>
+                    <p>Minta owner grup untuk <b>register + setup</b> grup kamu biar fitur grup aktif.</p>
+                </li>
+                <li data-reveal>
+                    <span class="step-num" aria-hidden="true">03</span>
+                    <h3>Ketik <em>.help</em></h3>
+                    <p>Lihat semua perintah, lalu mulai download, gacha, dan main bareng grup.</p>
+                </li>
             </ol>
-            <div class="how-hint">Mau lihat dulu? <a href="/download">Downloader</a> dan <a href="/wordle">Wordle</a> bisa dipakai tanpa WhatsApp.</div>
+            <p class="how-hint" data-reveal>Mau lihat dulu? <a href="/download">Downloader</a> dan <a href="/wordle">Wordle</a> bisa dipakai tanpa WhatsApp.</p>
         </section>
 
-        <section class="cta">
+        <!-- ============ CTA ============ -->
+        <section class="cta" data-reveal>
+            <div class="cta-glow" aria-hidden="true"></div>
+            <img class="cta-mascot" src="/assets/milky-illust.webp" alt="" width="220" height="152" loading="lazy" aria-hidden="true">
             <div class="cta-copy">
-                <h2>Siap mulai?</h2>
+                <h2>Siap mulai petualangan?</h2>
                 <p>Chat <b>Hai</b> ke nomor Milky, daftarkan grupnya, dan ketik <b>.help</b> buat lihat semua perintah.</p>
             </div>
-            <a class="btn whatsapp lg" href="https://wa.me/6282248368488" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
-                <span>Chat Milky di WhatsApp</span>
-            </a>
+            <div class="cta-actions">
+                <a class="btn whatsapp lg" href="https://wa.me/6282248368488" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+                    <span>Chat Milky di WhatsApp</span>
+                </a>
+                <a class="btn ghost" href="/download">Atau coba Downloader</a>
+            </div>
         </section>
-
-        <footer>
-            <span class="foot-logo">Milky Interactive</span>
-            <span class="foot-sep">·</span>
-            <span>by CrystalDev</span>
-        </footer>
     </main>
+
+    <footer>
+        <a class="foot-logo" href="/">✦ Milky Interactive</a>
+        <span class="foot-sep" aria-hidden="true">·</span>
+        <span>by CrystalDev</span>
+        <span class="foot-sep" aria-hidden="true">·</span>
+        <span>© <span id="year">2026</span></span>
+    </footer>
+
+    <script>
+    (function(){
+      'use strict';
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var finePointer = window.matchMedia('(pointer: fine)').matches;
+
+      /* ---------- Starfield ---------- */
+      var canvas = document.getElementById('stars');
+      var ctx = canvas.getContext('2d');
+      var stars = [], shoot = null, W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+      function resize(){
+        W = window.innerWidth; H = window.innerHeight;
+        canvas.width = W * DPR; canvas.height = H * DPR;
+        canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        var count = Math.min(190, Math.floor(W * H / 9000));
+        stars = [];
+        for (var i = 0; i < count; i++){
+          stars.push({
+            x: Math.random() * W, y: Math.random() * H,
+            r: Math.random() * 1.4 + 0.3,
+            p: Math.random() * Math.PI * 2,
+            s: 0.008 + Math.random() * 0.02,
+            hue: Math.random()
+          });
+        }
+      }
+      function spawnShoot(){
+        if (shoot || reduced) return;
+        shoot = { x: Math.random() * W * 0.7 + W * 0.15, y: Math.random() * H * 0.25,
+                  vx: 5 + Math.random() * 3, vy: 2.4 + Math.random() * 1.2, life: 1 };
+      }
+      function drawStars(t){
+        ctx.clearRect(0, 0, W, H);
+        for (var i = 0; i < stars.length; i++){
+          var st = stars[i];
+          var tw = reduced ? 0.75 : 0.45 + 0.55 * Math.abs(Math.sin(t * st.s + st.p));
+          ctx.globalAlpha = tw;
+          ctx.fillStyle = st.hue > 0.82 ? '#fcd34d' : (st.hue > 0.6 ? '#f0abfc' : '#e9e4ff');
+          ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        if (shoot){
+          var grad = ctx.createLinearGradient(shoot.x, shoot.y, shoot.x - shoot.vx * 14, shoot.y - shoot.vy * 14);
+          grad.addColorStop(0, 'rgba(255,255,255,' + (0.9 * shoot.life) + ')');
+          grad.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.strokeStyle = grad; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(shoot.x, shoot.y);
+          ctx.lineTo(shoot.x - shoot.vx * 14, shoot.y - shoot.vy * 14); ctx.stroke();
+          shoot.x += shoot.vx; shoot.y += shoot.vy; shoot.life -= 0.012;
+          if (shoot.life <= 0 || shoot.x > W + 60 || shoot.y > H + 60) shoot = null;
+        }
+        if (!reduced && Math.random() < 0.0035) spawnShoot();
+        requestAnimationFrame(drawStars);
+      }
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+      if (reduced){
+        ctx.clearRect(0, 0, W, H);
+        stars.forEach(function(st){
+          ctx.globalAlpha = 0.7; ctx.fillStyle = '#e9e4ff';
+          ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+      } else {
+        requestAnimationFrame(drawStars);
+      }
+
+      /* ---------- Topbar scroll state ---------- */
+      var topbar = document.getElementById('topbar');
+      function onScroll(){ topbar.classList.toggle('scrolled', window.scrollY > 24); }
+      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+      /* ---------- Reveal on scroll ---------- */
+      var revealEls = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window && !reduced){
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(e){
+            if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+        revealEls.forEach(function(el){ io.observe(el); });
+      } else {
+        revealEls.forEach(function(el){ el.classList.add('in'); });
+      }
+
+      /* ---------- Counters ---------- */
+      function animateCount(el){
+        var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+        if (reduced){ el.textContent = target; return; }
+        var start = null, dur = 1100;
+        function step(ts){
+          if (!start) start = ts;
+          var p = Math.min((ts - start) / dur, 1);
+          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+      var counters = document.querySelectorAll('[data-count]');
+      if ('IntersectionObserver' in window){
+        var cio = new IntersectionObserver(function(entries){
+          entries.forEach(function(e){
+            if (e.isIntersecting){ animateCount(e.target); cio.unobserve(e.target); }
+          });
+        }, { threshold: 0.6 });
+        counters.forEach(function(el){ cio.observe(el); });
+      } else {
+        counters.forEach(animateCount);
+      }
+
+      /* ---------- Hero parallax ---------- */
+      var hero = document.getElementById('hero');
+      var mascotWrap = document.getElementById('mascotWrap');
+      var chips = document.querySelectorAll('.hero-stage .chip');
+      if (finePointer && !reduced){
+        hero.addEventListener('pointermove', function(ev){
+          var r = hero.getBoundingClientRect();
+          var dx = (ev.clientX - r.left) / r.width - 0.5;
+          var dy = (ev.clientY - r.top) / r.height - 0.5;
+          mascotWrap.style.transform = 'translate(' + (dx * 14) + 'px,' + (dy * 10) + 'px)';
+          chips.forEach(function(c){
+            var d = parseFloat(c.getAttribute('data-depth')) || 16;
+            c.style.translate = (dx * d) + 'px ' + (dy * d) + 'px';
+          });
+        });
+        hero.addEventListener('pointerleave', function(){
+          mascotWrap.style.transform = '';
+          chips.forEach(function(c){ c.style.translate = ''; });
+        });
+      }
+
+      /* ---------- Card tilt ---------- */
+      if (finePointer && !reduced){
+        document.querySelectorAll('[data-tilt]').forEach(function(card){
+          card.addEventListener('pointermove', function(ev){
+            var r = card.getBoundingClientRect();
+            var rx = ((ev.clientY - r.top) / r.height - 0.5) * -5;
+            var ry = ((ev.clientX - r.left) / r.width - 0.5) * 6;
+            card.style.transform = 'perspective(900px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-4px)';
+          });
+          card.addEventListener('pointerleave', function(){ card.style.transform = ''; });
+        });
+      }
+
+      /* ---------- Sparkle trail ---------- */
+      if (finePointer && !reduced){
+        var lastSpark = 0;
+        window.addEventListener('pointermove', function(ev){
+          var now = performance.now();
+          if (now - lastSpark < 90) return;
+          lastSpark = now;
+          var s = document.createElement('span');
+          s.className = 'spark';
+          s.textContent = '✦';
+          s.style.left = ev.clientX + 'px';
+          s.style.top = ev.clientY + 'px';
+          s.style.setProperty('--drift', (Math.random() * 26 - 13) + 'px');
+          document.body.appendChild(s);
+          setTimeout(function(){ s.remove(); }, 900);
+        }, { passive: true });
+      }
+
+      /* ---------- Terminal typing ---------- */
+      var cmds = [
+        { cmd: '.help', out: 'Milky Interactive — 40+ perintah siap pakai. Coba: .dl, .gacha, .sticker, .play' },
+        { cmd: '.dl https://youtu.be/milky', out: 'Siap! Lagi aku ambilkan videonya… 🎬 (video.mp4 · 12,4 MB)' },
+        { cmd: '.gacha', out: '✨ Gacha berhasil! Guardian baru masuk .inventory' },
+        { cmd: '.sticker', out: 'Stiker siap! Kirim gambar/video, langsung jadi stiker 🎨' },
+        { cmd: '.play lofi beats', out: '🎵 Memutar “lofi beats” — autoplay AI + sleep timer aktif' },
+        { cmd: '.guard on', out: '🛡️ Group guard aktif: anti-link, anti-virtex, anti-toxic, anti-kudeta' }
+      ];
+      var typedEl = document.getElementById('termTyped');
+      var outEl = document.getElementById('termOut');
+      var ci = 0;
+      function typeCmd(){
+        if (!typedEl) return;
+        var item = cmds[ci % cmds.length];
+        outEl.textContent = '';
+        typedEl.textContent = '';
+        if (reduced){ typedEl.textContent = item.cmd; outEl.textContent = item.out; return; }
+        var i = 0;
+        (function tick(){
+          typedEl.textContent = item.cmd.slice(0, ++i);
+          if (i < item.cmd.length){ setTimeout(tick, 42); }
+          else {
+            setTimeout(function(){
+              outEl.textContent = item.out;
+              ci++;
+              setTimeout(typeCmd, 2600);
+            }, 420);
+          }
+        })();
+      }
+      var termSec = document.querySelector('.terminal-sec');
+      if (termSec && 'IntersectionObserver' in window && !reduced){
+        var tio = new IntersectionObserver(function(entries){
+          entries.forEach(function(e){
+            if (e.isIntersecting){ typeCmd(); tio.unobserve(e.target); }
+          });
+        }, { threshold: 0.3 });
+        tio.observe(termSec);
+      } else {
+        typeCmd();
+      }
+
+      /* ---------- Chat bubbles stagger ---------- */
+      var chatBody = document.getElementById('chatBody');
+      if (chatBody && 'IntersectionObserver' in window && !reduced){
+        var bubbles = chatBody.querySelectorAll('.bubble');
+        bubbles.forEach(function(b){ b.classList.add('pre'); });
+        var bio = new IntersectionObserver(function(entries){
+          entries.forEach(function(e){
+            if (e.isIntersecting){
+              bubbles.forEach(function(b, idx){
+                setTimeout(function(){ b.classList.add('in'); }, 180 + idx * 320);
+              });
+              bio.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.35 });
+        bio.observe(chatBody);
+      }
+
+      /* ---------- Footer year ---------- */
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+    </script>
 </body>
 </html>
